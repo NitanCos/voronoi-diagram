@@ -1,0 +1,6 @@
+# 預設程式與文件使用 LF；官方 fixture／原始 prompt 保留下載／輸入位元組。
+* text=auto eol=lf
+/data/official/*.in -text -whitespace
+/data/official/sample_*.txt -text -whitespace
+/docs/specs/PHASE0-1_PROMPT.md -text -whitespace
+/docs/references/*.htm -text -whitespace

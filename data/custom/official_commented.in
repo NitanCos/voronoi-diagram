@@ -1,0 +1,23 @@
+# Phase 1B 自製測資：官方 vd_testdata.in 中被註解掉的組別（原檔不改，於此另存）。
+
+# case: official-single
+# 用途：單點測試（A-05：0 個 merge 事件、hull=(0,)）。
+# 來源：vd_testdata.in「單點測試」（已註解）。
+1
+300 300
+
+# case: official-two-horizontal
+# 用途：雙點水平：一條垂直完整平分線 x=300。
+# 來源：vd_testdata.in「雙點測試 水平」（已註解）。
+2
+200 200
+400 200
+
+# case: official-two-vertical
+# 用途：雙點垂直（相同 x，依 y 分割）：一條水平完整平分線 y=300。
+# 來源：vd_testdata.in「雙點測試 垂直」（已註解）。
+2
+200 200
+200 400
+
+0

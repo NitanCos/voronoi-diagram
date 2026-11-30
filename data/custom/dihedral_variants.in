@@ -1,0 +1,615 @@
+# Phase 1B 自製測資：基礎案例的 7 種二面體對稱變換（鏡射、180° 旋轉、轉置及其組合）。
+# 用途：同一幾何換方向與左右歸屬，暴露只在單一方向成立的符號錯誤
+#       （A-03 事件 key 分母正規化、判側係數 (A_z,B_z) 不隨 key 翻號）。
+# 產生方式：tests/support/fixtures.py 的 DIHEDRAL／transform；tests/test_custom_fixtures.py 會重新產生並比對。
+
+# case: r01~mirror-x
+# 用途：r01 的 mirror-x 變換。
+# 來源：Astra R-01 反例。
+3
+500 100
+300 100
+300 300
+
+# case: r01~mirror-y
+# 用途：r01 的 mirror-y 變換。
+# 來源：Astra R-01 反例。
+3
+100 500
+300 500
+300 300
+
+# case: r01~rot180
+# 用途：r01 的 rot180 變換。
+# 來源：Astra R-01 反例。
+3
+500 500
+300 500
+300 300
+
+# case: r01~transpose
+# 用途：r01 的 transpose 變換。
+# 來源：Astra R-01 反例。
+3
+100 100
+100 300
+300 300
+
+# case: r01~transpose-mirror-x
+# 用途：r01 的 transpose-mirror-x 變換。
+# 來源：Astra R-01 反例。
+3
+500 100
+500 300
+300 300
+
+# case: r01~transpose-mirror-y
+# 用途：r01 的 transpose-mirror-y 變換。
+# 來源：Astra R-01 反例。
+3
+100 500
+100 300
+300 300
+
+# case: r01~anti-transpose
+# 用途：r01 的 anti-transpose 變換。
+# 來源：Astra R-01 反例。
+3
+500 500
+500 300
+300 300
+
+# case: r02-a-six~mirror-x
+# 用途：r02-a-six 的 mirror-x 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+400 300
+360 220
+360 380
+200 300
+100 100
+100 500
+
+# case: r02-a-six~mirror-y
+# 用途：r02-a-six 的 mirror-y 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+200 300
+240 380
+240 220
+400 300
+500 500
+500 100
+
+# case: r02-a-six~rot180
+# 用途：r02-a-six 的 rot180 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+400 300
+360 380
+360 220
+200 300
+100 500
+100 100
+
+# case: r02-a-six~transpose
+# 用途：r02-a-six 的 transpose 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+300 200
+220 240
+380 240
+300 400
+100 500
+500 500
+
+# case: r02-a-six~transpose-mirror-x
+# 用途：r02-a-six 的 transpose-mirror-x 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+300 200
+380 240
+220 240
+300 400
+500 500
+100 500
+
+# case: r02-a-six~transpose-mirror-y
+# 用途：r02-a-six 的 transpose-mirror-y 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+300 400
+220 360
+380 360
+300 200
+100 100
+500 100
+
+# case: r02-a-six~anti-transpose
+# 用途：r02-a-six 的 anti-transpose 變換。
+# 來源：Astra R-02 反例 A／Q1 同側 tie 案例。
+6
+300 400
+380 360
+220 360
+300 200
+500 100
+100 100
+
+# case: r02-b~mirror-x
+# 用途：r02-b 的 mirror-x 變換。
+# 來源：Astra R-02 反例 B。
+4
+500 200
+400 200
+300 0
+300 400
+
+# case: r02-b~mirror-y
+# 用途：r02-b 的 mirror-y 變換。
+# 來源：Astra R-02 反例 B。
+4
+100 400
+200 400
+300 600
+300 200
+
+# case: r02-b~rot180
+# 用途：r02-b 的 rot180 變換。
+# 來源：Astra R-02 反例 B。
+4
+500 400
+400 400
+300 600
+300 200
+
+# case: r02-b~transpose
+# 用途：r02-b 的 transpose 變換。
+# 來源：Astra R-02 反例 B。
+4
+200 100
+200 200
+0 300
+400 300
+
+# case: r02-b~transpose-mirror-x
+# 用途：r02-b 的 transpose-mirror-x 變換。
+# 來源：Astra R-02 反例 B。
+4
+400 100
+400 200
+600 300
+200 300
+
+# case: r02-b~transpose-mirror-y
+# 用途：r02-b 的 transpose-mirror-y 變換。
+# 來源：Astra R-02 反例 B。
+4
+200 500
+200 400
+0 300
+400 300
+
+# case: r02-b~anti-transpose
+# 用途：r02-b 的 anti-transpose 變換。
+# 來源：Astra R-02 反例 B。
+4
+400 500
+400 400
+600 300
+200 300
+
+# case: collinear-bridge~mirror-x
+# 用途：collinear-bridge 的 mirror-x 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+500 100
+400 100
+300 100
+200 100
+100 400
+0 450
+
+# case: collinear-bridge~mirror-y
+# 用途：collinear-bridge 的 mirror-y 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+100 500
+200 500
+300 500
+400 500
+500 200
+600 150
+
+# case: collinear-bridge~rot180
+# 用途：collinear-bridge 的 rot180 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+500 500
+400 500
+300 500
+200 500
+100 200
+0 150
+
+# case: collinear-bridge~transpose
+# 用途：collinear-bridge 的 transpose 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+100 100
+100 200
+100 300
+100 400
+400 500
+450 600
+
+# case: collinear-bridge~transpose-mirror-x
+# 用途：collinear-bridge 的 transpose-mirror-x 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+500 100
+500 200
+500 300
+500 400
+200 500
+150 600
+
+# case: collinear-bridge~transpose-mirror-y
+# 用途：collinear-bridge 的 transpose-mirror-y 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+100 500
+100 400
+100 300
+100 200
+400 100
+450 0
+
+# case: collinear-bridge~anti-transpose
+# 用途：collinear-bridge 的 anti-transpose 變換。
+# 來源：Astra fixture 表；R03 T3 (e)。
+6
+500 500
+500 400
+500 300
+500 200
+200 100
+150 0
+
+# case: same-x-group~mirror-x
+# 用途：same-x-group 的 mirror-x 變換。
+# 來源：Astra fixture 表。
+6
+500 300
+400 100
+400 200
+400 300
+400 400
+300 300
+
+# case: same-x-group~mirror-y
+# 用途：same-x-group 的 mirror-y 變換。
+# 來源：Astra fixture 表。
+6
+100 300
+200 500
+200 400
+200 300
+200 200
+300 300
+
+# case: same-x-group~rot180
+# 用途：same-x-group 的 rot180 變換。
+# 來源：Astra fixture 表。
+6
+500 300
+400 500
+400 400
+400 300
+400 200
+300 300
+
+# case: same-x-group~transpose
+# 用途：same-x-group 的 transpose 變換。
+# 來源：Astra fixture 表。
+6
+300 100
+100 200
+200 200
+300 200
+400 200
+300 300
+
+# case: same-x-group~transpose-mirror-x
+# 用途：same-x-group 的 transpose-mirror-x 變換。
+# 來源：Astra fixture 表。
+6
+300 100
+500 200
+400 200
+300 200
+200 200
+300 300
+
+# case: same-x-group~transpose-mirror-y
+# 用途：same-x-group 的 transpose-mirror-y 變換。
+# 來源：Astra fixture 表。
+6
+300 500
+100 400
+200 400
+300 400
+400 400
+300 300
+
+# case: same-x-group~anti-transpose
+# 用途：same-x-group 的 anti-transpose 變換。
+# 來源：Astra fixture 表。
+6
+300 500
+500 400
+400 400
+300 400
+200 400
+300 300
+
+# case: far-circumcenter~mirror-x
+# 用途：far-circumcenter 的 mirror-x 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+600 0
+300 299
+1 597
+
+# case: far-circumcenter~mirror-y
+# 用途：far-circumcenter 的 mirror-y 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+0 600
+300 301
+599 3
+
+# case: far-circumcenter~rot180
+# 用途：far-circumcenter 的 rot180 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+600 600
+300 301
+1 3
+
+# case: far-circumcenter~transpose
+# 用途：far-circumcenter 的 transpose 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+0 0
+299 300
+597 599
+
+# case: far-circumcenter~transpose-mirror-x
+# 用途：far-circumcenter 的 transpose-mirror-x 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+600 0
+301 300
+3 599
+
+# case: far-circumcenter~transpose-mirror-y
+# 用途：far-circumcenter 的 transpose-mirror-y 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+0 600
+299 300
+597 1
+
+# case: far-circumcenter~anti-transpose
+# 用途：far-circumcenter 的 anti-transpose 變換。
+# 來源：Astra R-03 反例；R03 T1／T4。
+3
+600 600
+301 300
+3 1
+
+# case: t1-projection~mirror-x
+# 用途：t1-projection 的 mirror-x 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+594 478
+69 0
+69 505
+593 74
+
+# case: t1-projection~mirror-y
+# 用途：t1-projection 的 mirror-y 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+6 122
+531 600
+531 95
+7 526
+
+# case: t1-projection~rot180
+# 用途：t1-projection 的 rot180 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+594 122
+69 600
+69 95
+593 526
+
+# case: t1-projection~transpose
+# 用途：t1-projection 的 transpose 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+478 6
+0 531
+505 531
+74 7
+
+# case: t1-projection~transpose-mirror-x
+# 用途：t1-projection 的 transpose-mirror-x 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+122 6
+600 531
+95 531
+526 7
+
+# case: t1-projection~transpose-mirror-y
+# 用途：t1-projection 的 transpose-mirror-y 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+478 594
+0 69
+505 69
+74 593
+
+# case: t1-projection~anti-transpose
+# 用途：t1-projection 的 anti-transpose 變換。
+# 來源：R03 T1「更正中途說法」實例 a=(6,478), b=(531,0), c=(531,505), z=(7,74)。
+4
+122 594
+600 69
+95 69
+526 593
+
+# case: a02-same-edge-twice-wide~mirror-x
+# 用途：a02-same-edge-twice-wide 的 mirror-x 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+500 300
+400 300
+250 0
+250 600
+
+# case: a02-same-edge-twice-wide~mirror-y
+# 用途：a02-same-edge-twice-wide 的 mirror-y 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+100 300
+200 300
+350 600
+350 0
+
+# case: a02-same-edge-twice-wide~rot180
+# 用途：a02-same-edge-twice-wide 的 rot180 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+500 300
+400 300
+250 600
+250 0
+
+# case: a02-same-edge-twice-wide~transpose
+# 用途：a02-same-edge-twice-wide 的 transpose 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+300 100
+300 200
+0 350
+600 350
+
+# case: a02-same-edge-twice-wide~transpose-mirror-x
+# 用途：a02-same-edge-twice-wide 的 transpose-mirror-x 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+300 100
+300 200
+600 350
+0 350
+
+# case: a02-same-edge-twice-wide~transpose-mirror-y
+# 用途：a02-same-edge-twice-wide 的 transpose-mirror-y 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+300 500
+300 400
+0 250
+600 250
+
+# case: a02-same-edge-twice-wide~anti-transpose
+# 用途：a02-same-edge-twice-wide 的 anti-transpose 變換。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+300 500
+300 400
+600 250
+0 250
+
+# case: a03-representative-deletion~mirror-x
+# 用途：a03-representative-deletion 的 mirror-x 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+450 250
+450 350
+400 50
+350 50
+200 500
+150 300
+
+# case: a03-representative-deletion~mirror-y
+# 用途：a03-representative-deletion 的 mirror-y 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+150 350
+150 250
+200 550
+250 550
+400 100
+450 300
+
+# case: a03-representative-deletion~rot180
+# 用途：a03-representative-deletion 的 rot180 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+450 350
+450 250
+400 550
+350 550
+200 100
+150 300
+
+# case: a03-representative-deletion~transpose
+# 用途：a03-representative-deletion 的 transpose 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+250 150
+350 150
+50 200
+50 250
+500 400
+300 450
+
+# case: a03-representative-deletion~transpose-mirror-x
+# 用途：a03-representative-deletion 的 transpose-mirror-x 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+350 150
+250 150
+550 200
+550 250
+100 400
+300 450
+
+# case: a03-representative-deletion~transpose-mirror-y
+# 用途：a03-representative-deletion 的 transpose-mirror-y 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+250 450
+350 450
+50 400
+50 350
+500 200
+300 150
+
+# case: a03-representative-deletion~anti-transpose
+# 用途：a03-representative-deletion 的 anti-transpose 變換。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+350 450
+250 450
+550 400
+550 350
+100 200
+300 150
+
+0

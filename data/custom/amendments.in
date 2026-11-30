@@ -1,0 +1,70 @@
+# Phase 1B 自製測資：AMENDMENTS 各條文的專屬補充案例（其餘對應測資見 astra_review.in、
+# r03_numerics.in、dihedral_variants.in；對照表見 docs/specs/AMENDMENTS.md 各條「驗證方式」）。
+# 輸入值域錯誤（非整數、非有限、超出 [0,600]）無法以整數格式表示，由 tests/phase1b 直接以程式測試。
+
+# case: a01-two-points-reversed-input
+# 用途：A-01 入口：兩點即 upper=lower，HP 為完整直線；輸入順序與 lexical 相反。
+# 來源：A-01「初始 upper=lower 時形成完整線」；自製。
+2
+400 300
+200 300
+
+# case: a01-hp-turns-three-times
+# 用途：A-01 連續換線：根 merge 的 HP 依序換 pair 多次，每次都要以新線 key 重建 s_cur。
+# 來源：自製（左 2 點、右 3 點，HP 有 4 段）。
+5
+100 300
+200 150
+300 450
+400 100
+500 350
+
+# case: a02-same-edge-twice-wide
+# 用途：A-02 同一 child edge 被交兩次的另一尺度：左圖 x=150 完整線最終保留 y∈[87.5,512.5]（非整數端點）。
+# 來源：Astra R-02 反例 B 的拉伸版本（右側兩點上下分得更開）；自製。
+4
+100 300
+200 300
+350 0
+350 600
+
+# case: a03-integer-vertex-floor
+# 用途：A-03／A-04：由實際求交得到整數 vertex (250,250)，輸出 floor 後不可少 1。
+# 來源：Astra R-03「FLOOR_EPS 的獨立結論」以正方形驗證；本例將正方形平移。
+4
+200 200
+200 300
+300 200
+300 300
+
+# case: a05-triple-duplicate
+# 用途：A-05：三個相同點，去重後 1 點，0 個事件，input_points 長度 3。
+# 來源：A-05 全重複；自製。
+3
+450 450
+450 450
+450 450
+
+# case: a05-duplicates-two-unique
+# 用途：A-05：重複點去重後 2 點，恰 1 次 merge；hull 為 lexical 兩端點。
+# 來源：A-05 事件數 max(n_unique−1,0)；自製。
+4
+300 100
+100 300
+300 100
+100 300
+
+# case: a03-representative-deletion
+# 用途：A-03 第 5 款／原規格 4.6：根 merge 時左 child edge (150,350)–(200,50) 與右 child edge
+#       (250,50)–(400,500) 都未被 HP 交到、整條位於錯誤側，須由精確代表點判側刪除；
+#       其二面體變換使判側係數 B_z 的兩種符號都出現。
+# 來源：自製（以精確參考解搜尋 50 格點上的 6 點組，seed 7）。
+6
+150 250
+150 350
+200 50
+250 50
+400 500
+450 300
+
+0

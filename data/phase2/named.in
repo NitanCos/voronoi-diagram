@@ -1,0 +1,563 @@
+# Phase 2B 自製測資：規格 v1.2 §13.1 的具名 fixture（output-exact-grouping 除外，留到 2D）。
+# 格式與 data/custom 相同：n 後接 n 行 x y；# 為註解；`# case:` 標記每組名稱，接著 `# 用途：`／`# 來源：`。
+# live-ring-two-to-one-to-zero 是白箱測試（tests/phase2/test_dcel_whitebox.py，經 voronoi.engines._dcel_probe）；
+# 它的黑箱部分由 fi-live-self-loop-entry（2→1 自環）與 vertex-entry-both-sides-same-event 覆蓋。
+
+# case: parallel-entry-retained-ray
+# 用途：左側在初始線上沒有候選是正常情況；左 child 的平行完整直線 x=150 必須保留成 y≤250 的 ray（P2-R-01／02）。
+# 來源：Astra（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md） P2-R-01、P2-R-02；規格 v1.2 §13.1。
+4
+100 100
+200 100
+300 100
+300 300
+
+# case: cell-reentry-two-cuts
+# 用途：同一 owner 的 cell 重入；child edge (0,1) 被截斷兩次；舊 (c) 狀態換線後找到有限出口。
+# 來源：AMENDMENTS R-02 反例 B；Astra（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md） Q1、P2-R-03；規格 v1.2 §13.1。
+4
+100 200
+200 200
+300 0
+300 400
+
+# case: high-order-circle
+# 用途：12 點整數共圓；兩側同一事件的頂點旋轉、局部 tie 與 ports。
+# 來源：data/custom/degenerate.in 的 cocircle12（原規格第 8.6 項）；規格 v1.2 §13.1。
+12
+400 300
+200 300
+300 400
+300 200
+360 380
+360 220
+240 380
+240 220
+380 360
+380 240
+220 360
+220 240
+
+# case: same-side-tie
+# 用途：根 merge 的同側三 site tie，直接跳到 lower pair；局部 tie 與 lower bridge。
+# 來源：data/custom/astra_review.in 的 r02-a-six（Astra R-02 反例 A）；規格 v1.2 §13.1。
+6
+200 300
+240 220
+240 380
+400 300
+500 100
+500 500
+
+# case: semistrip-one-gap
+# 用途：(100,0) 在合併後的 hull 邊上但不是 hull 頂點；它的 cell 是半帶狀，兩條平行 ray 只有 1 個缺口。
+# 來源：Astra（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md） Q6；規格 v1.2 §2.4、§13.1。
+4
+0 0
+100 0
+100 100
+200 0
+
+# case: collinear-strip-three
+# 用途：全共線三點；中間 site 為帶狀（2 個缺口），兩端為半平面；全共線合併。
+# 來源：規格 v1.2 §2.4、§9.4.4、§13.1。
+3
+100 200
+200 200
+300 200
+
+# case: collinear-strip-six
+# 用途：全共線六點；左右 child 都含帶狀 cell，每次 merge 都是全共線合併（§9.4.4）。
+# 來源：規格 v1.2 §9.4.4、§13.1。
+6
+100 100
+150 150
+200 200
+250 250
+300 300
+350 350
+
+# case: collinear-strip-left-child
+# 用途：左 child 三點垂直共線（中間 site 為帶狀 cell），右 child 為一般位置；共線 child 與一般 child 的合併。
+# 來源：規格 v1.2 §13.1（collinear-strip 第二類）。
+6
+100 100
+100 300
+100 500
+300 200
+400 450
+500 100
+
+# case: collinear-strip-right-child
+# 用途：右 child 三點垂直共線（中間 site 為帶狀 cell），左 child 為一般位置。
+# 來源：規格 v1.2 §13.1（collinear-strip 第二類）。
+6
+100 150
+150 450
+250 300
+400 100
+400 300
+400 500
+
+# case: collinear-strip-parallel-children
+# 用途：左右 child 分別在兩條平行直線上，各含帶狀 cell；兩個帶狀 cell 的缺口方向互相平行。
+# 來源：規格 v1.2 §13.1（collinear-strip 第二類）；亦作平行 ray 的缺口案例。
+6
+100 100
+100 200
+100 300
+400 100
+400 250
+400 400
+
+# case: same-coordinate-different-child-vertex
+# 用途：左右 child 各有一個座標精確相同的頂點；兩者身份不得只因座標相同而合併。
+# 來源：Astra（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md） Q11 九點例；Sol（docs/reviews/PHASE2_SPEC_V1_REVIEW_SOL.md） S8；規格 v1.2 §9.4.1、§13.1。
+9
+0 100
+0 300
+100 0
+100 300
+200 0
+200 400
+200 500
+300 200
+500 200
+
+# case: multi-port-rebuild-left
+# 用途：根 merge 中左側 owner 在不連續的 HP 片段重入，且有一個事件兩側同時換 owner（ports 多組、每個 cell 單一循環）。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；規格 v1.2 §13.1 multi-port-rebuild。
+5
+0 200
+200 200
+400 400
+400 600
+500 100
+
+# case: multi-port-rebuild-right
+# 用途：右側 owner 在不連續的 HP 片段重入，且有一個事件兩側同時換 owner。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；規格 v1.2 §13.1 multi-port-rebuild。
+6
+100 100
+100 500
+100 600
+200 400
+300 400
+500 0
+
+# case: multi-port-rebuild-both
+# 用途：左右兩側 owner 都在不連續的 HP 片段重入，且有一個事件兩側同時換 owner。
+# 用途（公開事件無法觀察，留給 2C 驗證模式）：被刪的入口 edge、截成單點、末端 ray 的 ports。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；規格 v1.2 §13.1 multi-port-rebuild。
+7
+0 500
+200 300
+300 300
+300 400
+500 0
+500 100
+500 500
+
+# case: vertex-entry-right
+# 用途：HP 事件點恰為右 child 的頂點，且右側 owner 在該事件改變（頂點入口，§6.5）。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；規格 v1.2 §13.1 vertex-entry。
+5
+100 100
+300 300
+400 300
+500 100
+500 200
+
+# case: vertex-entry-left
+# 用途：HP 事件點恰為左 child 的頂點，且左側 owner 在該事件改變（頂點入口，§6.5）。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；規格 v1.2 §13.1 vertex-entry。
+6
+200 300
+300 500
+400 200
+500 100
+500 300
+500 400
+
+# case: vertex-entry-left-then-right
+# 用途：同一次根 merge 中，先有左 child 頂點入口、後有右 child 頂點入口（不同事件）。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；規格 v1.2 §13.1 vertex-entry。
+6
+100 200
+200 200
+200 500
+300 300
+500 400
+500 500
+
+# case: vertex-entry-both-sides-same-event
+# 用途：同一事件中左右兩側都是 child 頂點入口（12 點共圓的圓心）；兩側錨點都須在截斷前取得（§8.5 第 6 步）。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；點集同 cocircle12；規格 v1.2 §6.5「兩側同時換 owner」。
+12
+400 300
+200 300
+300 400
+300 200
+360 380
+360 220
+240 380
+240 220
+380 360
+380 240
+220 360
+220 240
+
+# case: public-float-order
+# 用途：公開 t 必須逐式為 (N/D)*length；改成 (N*length)/D 時這組 triple 的 t 會不同。
+# 來源：Astra（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md） Q5（seed 205 的例子）；規格 v1.2 §0.4、§13.1。
+3
+185 101
+230 530
+201 233
+
+# case: fi-live-self-loop-entry
+# 用途：第一個事件 q=(150,50) 之後，新 left cell 只剩入口 edge (0,1) 的自環，b_L 是它的終點；不得刪除它、不得把游標設為 None；之後同一條 edge 被第二次截斷。
+# 來源：Sol（docs/reviews/PHASE2_SPEC_V1_REVIEW_SOL.md） P2V1-S-01；規格 v1.2 §6.5、§13.1。
+4
+100 200
+200 200
+300 0
+300 400
+
+# case: vertex-star-all-owner-ports
+# 用途：12 點共圓的事件點有 12 個等距 site，扣掉舊／新 SG 後有 8 個中間 owner；每個 owner 都要收齊 incoming／outgoing。
+# 來源：Sol（docs/reviews/PHASE2_SPEC_V1_REVIEW_SOL.md） P2V1-S-02；規格 v1.2 §9.4.1、§13.1。
+12
+200 300
+220 240
+220 360
+240 220
+240 380
+300 200
+300 400
+360 220
+360 380
+380 240
+380 360
+400 300
+
+# case: shadow-excludes-a02-only
+# 用途：影子候選集合排除 A-02 dead、保留 F1(b) 判定刪除；merge 結束的集合比較含 A-02 的聯集。
+# 來源：Sol（docs/reviews/PHASE2_SPEC_V1_REVIEW_SOL.md） P2V1-S-03（六點同側 tie）；規格 v1.2 §10.2、§13.1。
+6
+200 300
+240 220
+240 380
+400 300
+500 100
+500 500
+
+# case: edge-entry-next-live-edge
+# 用途：根 merge 的第一個事件是左側 edge 入口（事件點在 child edge 內部），新 owner 在 child 中還有另一條 edge；故障注入 advance_edge_entry_cursor 會跳過那條 edge。
+# 來源：Claude Code（Claude Opus 5.5）以 baseline 公開事件加精確參考解搜尋，Phase 2B；供規格 v1.2 §6.5 edge 入口游標規則的白箱故障注入。
+6
+300 200
+400 200
+400 250
+0 600
+300 450
+250 0
+
+# case: gap-boundary-parallel-edge
+# 用途：左 child 的 edge x=150 與初始 HP 平行：它在掃描方向的起點恰為 e_L、終點恰為 b_L（無限端，三分法 (c) 的等號分支）。
+# 來源：Sol（docs/reviews/PHASE2_SPEC_V1_1_DELTA_REVIEW_SOL.md） P2V11-S-01；點集同 parallel-entry-retained-ray；規格 v1.2 §6.5。
+4
+100 100
+200 100
+300 100
+300 300
+
+# case: gap-boundary-parallel-rays
+# 用途：左右 child 各為兩點垂直線段；合併後的無界 cell 有平行 ray（recession cone 的邊界方向）。
+# 來源：規格 v1.2 §13.1 gap-boundary-directions。
+4
+100 100
+100 300
+300 200
+300 400
+
+# case: gap-boundary-halfplane-child
+# 用途：左 child 只有兩點，兩個 cell 都是半平面（單一 half-edge、1 個缺口）。
+# 來源：規格 v1.2 §2.4、§13.1 gap-boundary-directions。
+4
+100 100
+100 300
+400 150
+450 400
+
+# case: gap-boundary-semistrip-vertical
+# 用途：(0,100) 在合併後 hull 的垂直邊上但不是 hull 頂點；半帶狀 cell 只有 1 個缺口。
+# 來源：規格 v1.2 §2.4、§13.1 gap-boundary-directions（semistrip-one-gap 的轉置）。
+4
+0 0
+0 100
+0 200
+100 100
+
+# case: high-degree-paused-owner-k4
+# 用途：計數門檻與反向測試的高度數構造，k=4、m=10；中心 (200,300) 的 cell 度數高、HP 長時間停在同一 owner。
+# 來源：Astra Q8（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md）；由 tests/phase2/fixtures.py 的 high_degree_points 產生。
+10
+100 250
+100 283
+100 316
+100 350
+200 300
+400 0
+400 150
+400 300
+400 450
+400 600
+
+# case: high-degree-paused-owner-k16
+# 用途：計數門檻與反向測試的高度數構造，k=16、m=34；中心 (200,300) 的 cell 度數高、HP 長時間停在同一 owner。
+# 來源：Astra Q8（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md）；由 tests/phase2/fixtures.py 的 high_degree_points 產生。
+34
+100 250
+100 256
+100 263
+100 270
+100 276
+100 283
+100 290
+100 296
+100 303
+100 310
+100 316
+100 323
+100 330
+100 336
+100 343
+100 350
+200 300
+400 0
+400 37
+400 75
+400 112
+400 150
+400 187
+400 225
+400 262
+400 300
+400 337
+400 375
+400 412
+400 450
+400 487
+400 525
+400 562
+400 600
+
+# case: high-degree-paused-owner-k100
+# 用途：計數門檻與反向測試的高度數構造，k=100、m=202；中心 (200,300) 的 cell 度數高、HP 長時間停在同一 owner。
+# 來源：Astra Q8（docs/reviews/PHASE2_SPEC_REVIEW_ASTRA.md）；由 tests/phase2/fixtures.py 的 high_degree_points 產生。
+202
+100 250
+100 251
+100 252
+100 253
+100 254
+100 255
+100 256
+100 257
+100 258
+100 259
+100 260
+100 261
+100 262
+100 263
+100 264
+100 265
+100 266
+100 267
+100 268
+100 269
+100 270
+100 271
+100 272
+100 273
+100 274
+100 275
+100 276
+100 277
+100 278
+100 279
+100 280
+100 281
+100 282
+100 283
+100 284
+100 285
+100 286
+100 287
+100 288
+100 289
+100 290
+100 291
+100 292
+100 293
+100 294
+100 295
+100 296
+100 297
+100 298
+100 299
+100 300
+100 301
+100 302
+100 303
+100 304
+100 305
+100 306
+100 307
+100 308
+100 309
+100 310
+100 311
+100 312
+100 313
+100 314
+100 315
+100 316
+100 317
+100 318
+100 319
+100 320
+100 321
+100 322
+100 323
+100 324
+100 325
+100 326
+100 327
+100 328
+100 329
+100 330
+100 331
+100 332
+100 333
+100 334
+100 335
+100 336
+100 337
+100 338
+100 339
+100 340
+100 341
+100 342
+100 343
+100 344
+100 345
+100 346
+100 347
+100 348
+100 350
+200 300
+400 0
+400 6
+400 12
+400 18
+400 24
+400 30
+400 36
+400 42
+400 48
+400 54
+400 60
+400 66
+400 72
+400 78
+400 84
+400 90
+400 96
+400 102
+400 108
+400 114
+400 120
+400 126
+400 132
+400 138
+400 144
+400 150
+400 156
+400 162
+400 168
+400 174
+400 180
+400 186
+400 192
+400 198
+400 204
+400 210
+400 216
+400 222
+400 228
+400 234
+400 240
+400 246
+400 252
+400 258
+400 264
+400 270
+400 276
+400 282
+400 288
+400 294
+400 300
+400 306
+400 312
+400 318
+400 324
+400 330
+400 336
+400 342
+400 348
+400 354
+400 360
+400 366
+400 372
+400 378
+400 384
+400 390
+400 396
+400 402
+400 408
+400 414
+400 420
+400 426
+400 432
+400 438
+400 444
+400 450
+400 456
+400 462
+400 468
+400 474
+400 480
+400 486
+400 492
+400 498
+400 504
+400 510
+400 516
+400 522
+400 528
+400 534
+400 540
+400 546
+400 552
+400 558
+400 564
+400 570
+400 576
+400 582
+400 588
+400 594
+400 600
+
+0

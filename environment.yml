@@ -1,0 +1,14 @@
+# Conda environment for development, tests and Windows packaging.
+# Create with: conda env create --prefix ./envs --file environment.yml
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.14.8
+  - tk=8.6.13
+  # Tests only (numpy/scipy are used as a reference oracle); the program itself uses the standard library only.
+  - pytest=9.1.1
+  - numpy=2.5.4
+  - scipy=1.18.1
+  # Windows packaging only (packaging/build.bat).
+  - pyinstaller=6.22.3

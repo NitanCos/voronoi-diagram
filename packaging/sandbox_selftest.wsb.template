@@ -1,0 +1,30 @@
+<!--
+  Windows Sandbox configuration template (Phase 3A, P3-D3).
+  Do not open this file directly: packaging\sandbox_selftest.py fills in the absolute host paths
+  ({delivery}, {inputs}, {result}) and writes sandbox_selftest.wsb into the build output folder
+  outside the repo (default ..\Voronoi-Algorithm-dist), which is not committed.
+  The delivery folder and the inputs folder are mapped read-only; only the result folder is writable.
+-->
+<Configuration>
+  <Networking>{networking}</Networking>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>{delivery}</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\VoronoiDiagram</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>{inputs}</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\inputs</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>{result}</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\result</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\WDAGUtilityAccount\Desktop\inputs\sandbox_logon.ps1</Command>
+  </LogonCommand>
+</Configuration>
